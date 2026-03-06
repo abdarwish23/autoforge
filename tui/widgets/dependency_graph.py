@@ -44,7 +44,6 @@ class DependencyGraphWidget(Static):
             return Text("No features to display.", style="dim")
 
         # Build adjacency and reverse-adjacency
-        node_map = {n["id"]: n for n in nodes}
         children: dict[int, list[int]] = defaultdict(list)
         parents: dict[int, list[int]] = defaultdict(list)
         for edge in edges:

@@ -235,7 +235,7 @@ Screen {
 }
 
 .agent-card-idle {
-    border: solid $text-muted;
+    border: solid grey;
 }
 
 .agent-card-thinking {
@@ -489,7 +489,7 @@ Screen {
 }
 
 .btn-pause:hover {
-    background: darkyellow;
+    background: #8B8000;
 }
 
 .btn-resume {

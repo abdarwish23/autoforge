@@ -11,9 +11,6 @@ from __future__ import annotations
 import asyncio
 import json
 
-import pytest
-
-
 # ============================================================================
 # Model Tests
 # ============================================================================
@@ -231,7 +228,7 @@ class TestConstants:
         assert len(DAYS_OF_WEEK) == 7
 
     def test_reconnect_constants(self):
-        from tui.constants import RECONNECT_BASE_DELAY, RECONNECT_MAX_DELAY, PING_INTERVAL
+        from tui.constants import PING_INTERVAL, RECONNECT_BASE_DELAY, RECONNECT_MAX_DELAY
 
         assert RECONNECT_BASE_DELAY == 1.0
         assert RECONNECT_MAX_DELAY == 30.0
@@ -435,7 +432,7 @@ class TestWidgetImports:
         assert FeatureTable is not None
 
     def test_agent_panel(self):
-        from tui.widgets.agent_panel import AgentPanel, AgentCard
+        from tui.widgets.agent_panel import AgentCard, AgentPanel
 
         assert AgentPanel is not None
         assert AgentCard is not None
@@ -465,7 +462,7 @@ class TestScreenImports:
     """Verify all screens import without errors."""
 
     def test_project_selector(self):
-        from tui.screens.project_selector import ProjectSelectorScreen, NewProjectModal
+        from tui.screens.project_selector import NewProjectModal, ProjectSelectorScreen
 
         assert ProjectSelectorScreen is not None
         assert NewProjectModal is not None

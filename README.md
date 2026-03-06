@@ -254,6 +254,100 @@ Commands not in the allowlist are blocked by the security hook.
 
 ---
 
+## Terminal UI (TUI)
+
+AutoForge includes a full-featured Terminal User Interface built with [Textual](https://textual.textualize.io/), designed for VPS, SSH sessions, headless servers, and anywhere a browser is unavailable.
+
+### Starting the TUI
+
+```bash
+# Via npm CLI (starts server + launches TUI automatically)
+autoforge --tui
+
+# Standalone (connect to an already-running server)
+python -m tui --url http://127.0.0.1:8888
+
+# Windows shortcut
+run_tui.bat
+```
+
+### TUI Features
+
+| Feature | Description |
+|---|---|
+| Project selector | Browse, create, and open projects |
+| Dashboard | Kanban-style feature table with status columns |
+| Agent controls | Start / pause / resume / stop agent with real-time status |
+| Progress bar | Live passing / in-progress / total counter |
+| Log viewer | Streaming agent output, toggleable with `d` |
+| Agents panel | Per-agent state (thinking / working / testing / success) |
+| Dependency graph | ASCII visualization of feature dependencies |
+| Add feature | Modal form to create features without leaving the TUI |
+| Feature detail | Full view of a feature with status action buttons |
+| Settings | YOLO mode, model, provider, batch size, headless browser |
+| Help overlay | Full keybinding reference, press `?` |
+
+### Keyboard Shortcuts
+
+| Key | Action |
+|---|---|
+| `?` | Help overlay |
+| `,` | Settings |
+| `n` | New feature (dashboard) |
+| `r` | Refresh |
+| `g` | Toggle graph view |
+| `d` | Toggle log viewer |
+| `Enter` | Select / open |
+| `Escape` | Back / dismiss |
+| `q` | Quit |
+
+### TUI Architecture
+
+The TUI is a pure client layer that talks to the same FastAPI backend as the React UI — no backend changes are required.
+
+```
+tui/
+├── __main__.py          # Entry point: python -m tui
+├── app.py               # AutoForgeApp (Textual App subclass)
+├── api_client.py        # Async HTTP client (httpx) — 56 API methods
+├── ws_client.py         # WebSocket client with auto-reconnect
+├── models.py            # Pydantic v2 models mirroring TypeScript types
+├── constants.py         # Colors, mascot names, timing constants
+├── tui.tcss             # Textual CSS theme
+├── screens/
+│   ├── project_selector.py   # Opening screen
+│   ├── dashboard.py          # Main workspace
+│   ├── add_feature.py        # New feature modal
+│   ├── feature_detail.py     # Feature detail modal
+│   ├── settings.py           # Settings modal
+│   └── help.py              # Help overlay
+└── widgets/
+    ├── progress_bar.py       # ProgressDisplay widget
+    ├── feature_table.py      # FeatureTable (DataTable subclass)
+    ├── agent_panel.py        # Per-agent status panel
+    ├── agent_control_bar.py  # Start/stop/pause controls
+    ├── log_viewer.py         # Scrolling log output
+    └── dependency_graph.py   # ASCII dependency graph
+```
+
+### TUI Testing
+
+```bash
+# 43 unit tests (mocked API)
+python -m pytest test_tui.py
+
+# 5 headless integration tests (requires running server)
+python test_tui_headless.py
+
+# 42 comprehensive e2e tests (requires running server)
+python test_tui_e2e.py
+
+# Full navigation test — every screen, tab, widget, interaction
+python test_tui_full.py
+```
+
+---
+
 ## Web UI Development
 
 The React UI is located in the `ui/` directory.

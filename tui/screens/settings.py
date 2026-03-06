@@ -43,11 +43,11 @@ class SettingsScreen(ModalScreen[None]):
 
             with Horizontal(classes="settings-row"):
                 yield Label("Model:")
-                yield Select([], id="setting-model", allow_blank=False)  # type: ignore[arg-type]
+                yield Select([], id="setting-model", allow_blank=True)  # type: ignore[arg-type]
 
             with Horizontal(classes="settings-row"):
                 yield Label("API Provider:")
-                yield Select([], id="setting-provider", allow_blank=False)  # type: ignore[arg-type]
+                yield Select([], id="setting-provider", allow_blank=True)  # type: ignore[arg-type]
 
             with Horizontal(classes="settings-row"):
                 yield Label("Batch Size (1-3):")

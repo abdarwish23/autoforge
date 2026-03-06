@@ -78,15 +78,6 @@ class AutoForgeApp(App[None]):
         self.selected_project: str | None = None
 
     # ------------------------------------------------------------------
-    # Screen registry (lazy imports to avoid circular dependencies)
-    # ------------------------------------------------------------------
-
-    SCREENS = {
-        "project_selector": "tui.screens.project_selector:ProjectSelectorScreen",
-        "dashboard": "tui.screens.dashboard:DashboardScreen",
-    }
-
-    # ------------------------------------------------------------------
     # Compose & Lifecycle
     # ------------------------------------------------------------------
 
@@ -96,9 +87,11 @@ class AutoForgeApp(App[None]):
 
     async def on_mount(self) -> None:
         """Initialize the API client and show the project selector."""
+        from tui.screens.project_selector import ProjectSelectorScreen
+
         await self.api.connect()
         self.ws.set_callback(self._handle_ws_event)
-        self.push_screen("project_selector")
+        self.push_screen(ProjectSelectorScreen())
 
     async def on_unmount(self) -> None:
         """Clean up connections when the app exits."""
@@ -128,10 +121,12 @@ class AutoForgeApp(App[None]):
         Called by the project selector screen when the user picks a project.
         Establishes the WebSocket connection for real-time updates.
         """
+        from tui.screens.dashboard import DashboardScreen
+
         self.selected_project = project_name
         self.sub_title = project_name
         await self.ws.connect(project_name)
-        self.push_screen("dashboard")
+        self.push_screen(DashboardScreen())
 
     async def deselect_project(self) -> None:
         """Return to the project selector, tearing down the WS connection."""
