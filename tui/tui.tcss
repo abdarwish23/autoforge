@@ -1,0 +1,575 @@
+/*
+ * AutoForge TUI Theme
+ * ====================
+ *
+ * Textual CSS stylesheet for the AutoForge terminal user interface.
+ * Uses Textual built-in design system variables for consistent theming
+ * across light and dark terminal backgrounds.
+ */
+
+
+/* ============================================================================
+ * Global
+ * ============================================================================ */
+
+Screen {
+    background: $surface;
+}
+
+/* ============================================================================
+ * Header Bar
+ * ============================================================================ */
+
+#header {
+    dock: top;
+    height: 3;
+    background: $primary;
+    color: $text;
+    padding: 0 2;
+    layout: horizontal;
+}
+
+#header-title {
+    content-align: left middle;
+    width: 1fr;
+    height: 100%;
+    text-style: bold;
+}
+
+#header-status {
+    content-align: right middle;
+    dock: right;
+    width: auto;
+    min-width: 20;
+    height: 100%;
+    padding: 0 1;
+}
+
+/* ============================================================================
+ * Project Selector Screen
+ * ============================================================================ */
+
+#project-selector {
+    height: 1fr;
+    layout: vertical;
+}
+
+#project-list {
+    height: 1fr;
+    border: solid $primary;
+    margin: 1 2;
+}
+
+#project-list > .option-list--option {
+    padding: 0 2;
+}
+
+#project-list-empty {
+    height: 1fr;
+    content-align: center middle;
+    color: $text-muted;
+    margin: 1 2;
+}
+
+#project-actions {
+    dock: bottom;
+    height: 3;
+    layout: horizontal;
+    padding: 0 2;
+    align: center middle;
+}
+
+#project-actions Button {
+    margin: 0 1;
+}
+
+/* ============================================================================
+ * Dashboard Layout
+ * ============================================================================ */
+
+#dashboard {
+    height: 1fr;
+    layout: vertical;
+}
+
+#progress-section {
+    height: 5;
+    layout: horizontal;
+    padding: 0 2;
+    margin: 0 0 1 0;
+}
+
+#progress-bar-container {
+    width: 1fr;
+    height: 100%;
+    content-align: center middle;
+}
+
+#progress-stats {
+    width: auto;
+    min-width: 30;
+    height: 100%;
+    content-align: right middle;
+    padding: 0 1;
+}
+
+#control-bar {
+    height: 3;
+    layout: horizontal;
+    padding: 0 2;
+    margin-bottom: 1;
+}
+
+#control-bar Button {
+    margin: 0 1;
+}
+
+#content-area {
+    height: 1fr;
+    margin: 0 2;
+}
+
+/* ============================================================================
+ * Log Panel (toggleable bottom dock)
+ * ============================================================================ */
+
+#log-panel {
+    height: 12;
+    dock: bottom;
+    display: block;
+    border-top: solid $primary;
+    margin: 0 2;
+}
+
+#log-panel.hidden {
+    display: none;
+}
+
+#log-panel-header {
+    height: 1;
+    background: $primary;
+    color: $text;
+    padding: 0 1;
+    text-style: bold;
+}
+
+#log-viewer {
+    height: 1fr;
+    scrollbar-size: 1 1;
+}
+
+.log-line {
+    color: $text;
+}
+
+.log-line-error {
+    color: $error;
+}
+
+.log-line-agent {
+    color: $accent;
+}
+
+/* ============================================================================
+ * Feature Table
+ * ============================================================================ */
+
+#feature-table {
+    height: 1fr;
+}
+
+.feature-row-pending {
+    color: yellow;
+}
+
+.feature-row-in-progress {
+    color: cyan;
+}
+
+.feature-row-done {
+    color: green;
+}
+
+.feature-row-blocked {
+    color: red;
+}
+
+.feature-row-needs-human-input {
+    color: magenta;
+}
+
+/* ============================================================================
+ * Agent Mission Control Panel
+ * ============================================================================ */
+
+#agent-panel {
+    height: auto;
+    max-height: 50%;
+    border: solid $primary;
+    margin: 0 0 1 0;
+}
+
+#agent-panel-header {
+    height: 1;
+    background: $primary;
+    color: $text;
+    padding: 0 1;
+    text-style: bold;
+}
+
+#agent-grid {
+    height: auto;
+    layout: horizontal;
+    padding: 1;
+}
+
+.agent-card {
+    height: auto;
+    min-height: 3;
+    margin: 0 1;
+    border: solid green;
+    padding: 0 1;
+    width: 1fr;
+    min-width: 24;
+    max-width: 40;
+}
+
+.agent-card-idle {
+    border: solid $text-muted;
+}
+
+.agent-card-thinking {
+    border: solid yellow;
+}
+
+.agent-card-working {
+    border: solid cyan;
+}
+
+.agent-card-testing {
+    border: solid $primary;
+}
+
+.agent-card-success {
+    border: solid green;
+}
+
+.agent-card-error {
+    border: solid red;
+}
+
+.agent-card-struggling {
+    border: solid magenta;
+}
+
+.agent-name {
+    text-style: bold;
+    width: 100%;
+}
+
+.agent-state {
+    width: 100%;
+}
+
+.agent-feature {
+    color: $text-muted;
+    width: 100%;
+}
+
+/* ============================================================================
+ * Status Indicator Colors
+ * ============================================================================ */
+
+.status-running {
+    color: green;
+    text-style: bold;
+}
+
+.status-paused {
+    color: yellow;
+}
+
+.status-stopped {
+    color: $text-muted;
+}
+
+.status-crashed {
+    color: red;
+    text-style: bold;
+}
+
+.status-loading {
+    color: cyan;
+}
+
+.status-pausing {
+    color: yellow;
+}
+
+/* ============================================================================
+ * Settings Modal
+ * ============================================================================ */
+
+#settings-screen {
+    align: center middle;
+}
+
+#settings-dialog {
+    width: 70;
+    max-width: 90%;
+    height: auto;
+    max-height: 80%;
+    border: thick $primary;
+    background: $surface;
+    padding: 1 2;
+}
+
+#settings-title {
+    text-style: bold;
+    width: 100%;
+    content-align: center middle;
+    height: 1;
+    margin-bottom: 1;
+}
+
+.settings-form {
+    padding: 1 2;
+}
+
+.settings-row {
+    height: 3;
+    layout: horizontal;
+    margin-bottom: 1;
+}
+
+.settings-label {
+    width: 25;
+    height: 100%;
+    content-align: left middle;
+    padding-right: 1;
+}
+
+.settings-value {
+    width: 1fr;
+    height: 100%;
+}
+
+#settings-buttons {
+    layout: horizontal;
+    height: 3;
+    align: right middle;
+    margin-top: 1;
+}
+
+#settings-buttons Button {
+    margin: 0 1;
+}
+
+/* ============================================================================
+ * Feature Detail Modal
+ * ============================================================================ */
+
+#feature-detail-screen {
+    align: center middle;
+}
+
+#feature-detail {
+    width: 80;
+    max-width: 90%;
+    height: 80%;
+    border: thick $primary;
+    background: $surface;
+}
+
+#feature-detail-title {
+    text-style: bold;
+    width: 100%;
+    content-align: center middle;
+    height: 1;
+    background: $primary;
+    color: $text;
+    padding: 0 1;
+}
+
+#feature-detail-content {
+    padding: 1 2;
+    height: 1fr;
+}
+
+.detail-field-label {
+    text-style: bold;
+    color: $accent;
+    margin-top: 1;
+}
+
+.detail-field-value {
+    margin-left: 2;
+}
+
+#feature-detail-buttons {
+    dock: bottom;
+    height: 3;
+    layout: horizontal;
+    align: right middle;
+    padding: 0 2;
+}
+
+#feature-detail-buttons Button {
+    margin: 0 1;
+}
+
+/* ============================================================================
+ * Add Feature Form
+ * ============================================================================ */
+
+#add-feature-screen {
+    align: center middle;
+}
+
+#add-feature-form {
+    width: 70;
+    max-width: 90%;
+    height: 70%;
+    border: thick $primary;
+    background: $surface;
+}
+
+#add-feature-title {
+    text-style: bold;
+    width: 100%;
+    content-align: center middle;
+    height: 1;
+    background: $primary;
+    color: $text;
+    padding: 0 1;
+}
+
+#add-feature-body {
+    padding: 1 2;
+    height: 1fr;
+}
+
+#add-feature-buttons {
+    dock: bottom;
+    height: 3;
+    layout: horizontal;
+    align: right middle;
+    padding: 0 2;
+}
+
+#add-feature-buttons Button {
+    margin: 0 1;
+}
+
+/* ============================================================================
+ * Button Variants
+ * ============================================================================ */
+
+.btn-start {
+    background: green;
+    color: white;
+}
+
+.btn-start:hover {
+    background: darkgreen;
+}
+
+.btn-stop {
+    background: $error;
+    color: white;
+}
+
+.btn-stop:hover {
+    background: darkred;
+}
+
+.btn-pause {
+    background: yellow;
+    color: black;
+}
+
+.btn-pause:hover {
+    background: darkyellow;
+}
+
+.btn-resume {
+    background: green;
+    color: white;
+}
+
+.btn-secondary {
+    background: $secondary;
+}
+
+.btn-danger {
+    background: $error;
+    color: white;
+}
+
+/* ============================================================================
+ * Help Overlay
+ * ============================================================================ */
+
+#help-screen {
+    align: center middle;
+}
+
+#help-dialog {
+    width: 60;
+    max-width: 80%;
+    height: auto;
+    max-height: 70%;
+    border: thick $primary;
+    background: $surface;
+    padding: 1 2;
+}
+
+#help-title {
+    text-style: bold;
+    width: 100%;
+    content-align: center middle;
+    height: 1;
+    margin-bottom: 1;
+}
+
+.help-row {
+    layout: horizontal;
+    height: 1;
+}
+
+.help-key {
+    width: 12;
+    text-style: bold;
+    color: $accent;
+}
+
+.help-description {
+    width: 1fr;
+    color: $text;
+}
+
+/* ============================================================================
+ * Miscellaneous
+ * ============================================================================ */
+
+/* Toast notifications */
+.toast {
+    background: $primary;
+    color: $text;
+    padding: 0 2;
+    margin: 1;
+}
+
+/* Empty state placeholders */
+.empty-state {
+    content-align: center middle;
+    color: $text-muted;
+    height: 1fr;
+    text-style: italic;
+}
+
+/* Scrollable containers */
+.scrollable {
+    overflow-y: auto;
+    scrollbar-size: 1 1;
+}
