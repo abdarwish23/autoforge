@@ -15,10 +15,36 @@ from typing import Any
 from textual.app import App, ComposeResult
 from textual.binding import Binding
 from textual.message import Message
+from textual.theme import Theme
 from textual.widgets import Footer, Header
 
 from tui.api_client import AutoForgeAPI
 from tui.ws_client import WebSocketManager
+
+# ---------------------------------------------------------------------------
+# Custom theme — GitHub-dark-inspired palette
+# ---------------------------------------------------------------------------
+_AUTOFORGE_THEME = Theme(
+    name="autoforge",
+    primary="#4493f8",
+    secondary="#79c0ff",
+    accent="#bc8cff",
+    warning="#e3b341",
+    error="#f85149",
+    success="#3fb950",
+    background="#0d1117",
+    surface="#161b22",
+    panel="#21262d",
+    dark=True,
+    variables={
+        "footer-key-foreground": "#4493f8",
+        "footer-description-foreground": "#8b949e",
+        "footer-background": "#161b22",
+        "input-cursor-background": "#4493f8",
+        "link-color": "#4493f8",
+        "link-hover-color": "#79c0ff",
+    },
+)
 
 # ============================================================================
 # Custom Messages
@@ -60,14 +86,16 @@ class AutoForgeApp(App[None]):
     CSS_PATH = Path("tui.tcss")
 
     BINDINGS = [
-        Binding("q", "quit", "Quit"),
-        Binding("escape", "go_back", "Back"),
+        Binding("q", "quit", "Quit", show=False),
+        Binding("escape", "go_back", "Back", show=False),
         Binding("question_mark", "show_help", "Help"),
         Binding("comma", "open_settings", "Settings"),
-        Binding("d", "toggle_logs", "Logs", show=True),
-        Binding("g", "toggle_view", "Graph/Table"),
-        Binding("n", "add_feature", "New Feature"),
-        Binding("r", "refresh", "Refresh"),
+        # Screen-specific — hidden at app level, re-declared per-screen
+        Binding("a", "open_chat", "Chat", show=False),
+        Binding("d", "toggle_logs", "Logs", show=False),
+        Binding("g", "toggle_view", "Graph", show=False),
+        Binding("n", "add_feature", "New Feature", show=False),
+        Binding("r", "refresh", "Refresh", show=False),
     ]
 
     def __init__(self, base_url: str = "http://127.0.0.1:8888") -> None:
@@ -89,6 +117,8 @@ class AutoForgeApp(App[None]):
         """Initialize the API client and show the project selector."""
         from tui.screens.project_selector import ProjectSelectorScreen
 
+        self.register_theme(_AUTOFORGE_THEME)
+        self.theme = "autoforge"
         await self.api.connect()
         self.ws.set_callback(self._handle_ws_event)
         self.push_screen(ProjectSelectorScreen())
@@ -181,3 +211,12 @@ class AutoForgeApp(App[None]):
         from tui.screens.help import HelpScreen
 
         self.push_screen(HelpScreen())
+
+    async def action_open_chat(self) -> None:
+        """Open the assistant chat (only available when a project is selected)."""
+        if self.selected_project is None:
+            self.notify("Select a project first.", severity="warning")
+            return
+        from tui.screens.assistant_chat import AssistantChatScreen
+
+        self.push_screen(AssistantChatScreen(self.selected_project))

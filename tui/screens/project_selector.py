@@ -11,9 +11,9 @@ from __future__ import annotations
 
 from textual.app import ComposeResult
 from textual.binding import Binding
-from textual.containers import Container, Horizontal
+from textual.containers import Container, Horizontal, Vertical
 from textual.screen import Screen
-from textual.widgets import Button, DataTable, Input, Label, Static
+from textual.widgets import Button, DataTable, Footer, Input, Label, Static
 
 from tui.api_client import APIError
 from tui.models import ProjectSummary
@@ -65,28 +65,45 @@ class ProjectSelectorScreen(Screen):
 
     BINDINGS = [
         Binding("n", "new_project", "New Project"),
+        Binding("enter", "select_project", "Open"),
         Binding("d", "delete_project", "Delete"),
-        Binding("enter", "select_project", "Select"),
         Binding("r", "refresh", "Refresh"),
         Binding("q", "quit", "Quit"),
     ]
 
     def compose(self) -> ComposeResult:
-        yield Static("AutoForge", id="selector-title")
         yield Static(
-            "Select a project or create a new one", id="selector-subtitle"
+            "  [bold]⚡ AutoForge[/bold]  [dim]─  Autonomous Coding Agent[/dim]",
+            id="selector-logo",
+            markup=True,
         )
-        yield DataTable(id="project-table")
         yield Static(
-            "[N] New  [Enter] Select  [D] Delete  [R] Refresh  [Q] Quit",
-            id="selector-footer",
+            "  Select a project to open it, or click [bold]New Project[/bold] below.",
+            id="selector-subtitle",
+            markup=True,
         )
+        with Vertical(id="selector-body"):
+            yield DataTable(id="project-table")
+            yield Static(
+                "\n"
+                "  [bold #4493f8]No projects yet![/bold #4493f8]\n\n"
+                "  Click  [reverse] New Project [/reverse]  below,\n"
+                "  or press  [reverse] N [/reverse]  to get started.",
+                id="selector-empty-state",
+                markup=True,
+            )
+        with Horizontal(id="selector-actions"):
+            yield Button("⊕  New Project", id="btn-selector-new", variant="success")
+            yield Button("⟳  Refresh", id="btn-selector-refresh", variant="default")
+        yield Footer()
 
     async def on_mount(self) -> None:
         """Set up the table columns and load project data."""
         table = self.query_one("#project-table", DataTable)
         table.add_columns("Name", "Path", "Progress", "Status")
         table.cursor_type = "row"
+        # Hide empty state until we know whether projects exist
+        self.query_one("#selector-empty-state", Static).display = False
         await self.load_projects()
 
     # ------------------------------------------------------------------
@@ -96,6 +113,7 @@ class ProjectSelectorScreen(Screen):
     async def load_projects(self) -> None:
         """Fetch projects from the API and populate the table."""
         table = self.query_one("#project-table", DataTable)
+        empty_state = self.query_one("#selector-empty-state", Static)
         table.clear()
 
         try:
@@ -108,8 +126,12 @@ class ProjectSelectorScreen(Screen):
             return
 
         if not projects:
-            table.add_row("No projects found", "", "", "", key="empty")
+            table.display = False
+            empty_state.display = True
             return
+
+        table.display = True
+        empty_state.display = False
 
         for project in projects:
             name: str = project["name"]
@@ -187,6 +209,13 @@ class ProjectSelectorScreen(Screen):
     async def action_refresh(self) -> None:
         """Reload the project list from the server."""
         await self.load_projects()
+
+    async def on_button_pressed(self, event: Button.Pressed) -> None:
+        """Route selector action buttons."""
+        if event.button.id == "btn-selector-new":
+            await self.action_new_project()
+        elif event.button.id == "btn-selector-refresh":
+            await self.action_refresh()
 
 
 # ============================================================================

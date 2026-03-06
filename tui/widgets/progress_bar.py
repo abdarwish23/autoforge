@@ -13,6 +13,8 @@ Example output::
 
 from __future__ import annotations
 
+from rich.style import Style
+from rich.text import Text
 from textual.reactive import reactive
 from textual.widgets import Static
 
@@ -26,18 +28,31 @@ class ProgressDisplay(Static):
     percentage = reactive(0.0)
     needs_human_input = reactive(0)
 
-    def render(self) -> str:
-        bar_width = 30
+    def render(self) -> Text:
+        bar_width = 28
         filled = int(bar_width * self.percentage / 100) if self.total > 0 else 0
-        bar = "\u2588" * filled + "\u2591" * (bar_width - filled)
 
-        parts = [f" Progress: {bar} {self.passing}/{self.total} ({self.percentage:.0f}%)"]
+        t = Text(no_wrap=True)
+        t.append("  Progress  ", style=Style(bold=True))
+        t.append("█" * filled, style=Style(color="#3fb950", bold=True))
+        t.append("░" * (bar_width - filled), style=Style(color="#21262d"))
+        t.append(f"  {self.passing}/{self.total}", style=Style(bold=True))
+        t.append(f" ({self.percentage:.0f}%)", style=Style(dim=True))
+
         if self.in_progress > 0:
-            parts.append(f"  [{self.in_progress} in progress]")
+            t.append("   ⟳ ", style=Style(color="#e3b341"))
+            t.append(
+                f"{self.in_progress} working",
+                style=Style(color="#e3b341", bold=True),
+            )
         if self.needs_human_input > 0:
-            parts.append(f"  [{self.needs_human_input} need input]")
+            t.append("   ⚠ ", style=Style(color="#f85149"))
+            t.append(
+                f"{self.needs_human_input} need input",
+                style=Style(color="#f85149", bold=True),
+            )
 
-        return "".join(parts)
+        return t
 
     def update_progress(
         self,

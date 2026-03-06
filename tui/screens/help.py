@@ -15,24 +15,30 @@ from textual.widgets import Label, Static
 
 SHORTCUTS = [
     ("Global", [
-        ("q", "Quit application"),
-        ("Escape", "Go back / close modal"),
         ("?", "Show this help"),
         (",", "Open settings"),
-        ("r", "Refresh data"),
+        ("Esc", "Go back / close modal"),
+        ("q", "Quit application"),
     ]),
     ("Dashboard", [
-        ("d", "Toggle log viewer"),
-        ("g", "Toggle graph/table view"),
+        ("s", "Start / Stop agent"),
+        ("p", "Pause / Resume agent"),
         ("n", "Add new feature"),
-        ("s", "Start/Stop agent"),
-        ("p", "Pause/Resume agent"),
         ("Enter", "View feature details"),
+        ("a", "Open assistant chat"),
+        ("d", "Toggle log viewer"),
+        ("r", "Refresh data"),
     ]),
     ("Project Selector", [
         ("n", "Create new project"),
         ("d", "Delete project"),
-        ("Enter", "Select project"),
+        ("Enter", "Open project"),
+        ("r", "Refresh list"),
+    ]),
+    ("Feature Detail", [
+        ("s", "Skip feature"),
+        ("Del", "Delete feature"),
+        ("Esc", "Close"),
     ]),
 ]
 
@@ -47,11 +53,19 @@ class HelpScreen(ModalScreen[None]):
 
     def compose(self) -> ComposeResult:
         with VerticalScroll(id="help-modal"):
-            yield Label("Keyboard Shortcuts", id="help-title")
-            yield Static("")
+            yield Label("  ⌨  Keyboard Shortcuts", id="help-title")
             for section, bindings in SHORTCUTS:
-                yield Static(f"  [bold]{section}[/bold]", markup=True)
+                yield Static(
+                    f"\n  [bold #4493f8]── {section} ──[/bold #4493f8]",
+                    markup=True,
+                )
                 for key, desc in bindings:
-                    yield Static(f"    [cyan]{key:>10}[/cyan]  {desc}", markup=True)
-                yield Static("")
-            yield Static("  Press [bold]Escape[/bold] or [bold]?[/bold] to close", markup=True)
+                    yield Static(
+                        f"   [reverse #4493f8] {key:>7} [/reverse #4493f8]  {desc}",
+                        markup=True,
+                    )
+            yield Static("")
+            yield Static(
+                "  [dim]Press  Esc  or  ?  to close[/dim]",
+                markup=True,
+            )

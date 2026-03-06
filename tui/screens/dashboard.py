@@ -40,12 +40,14 @@ class DashboardScreen(Screen):
     """Main project dashboard with progress, features, agents, and logs."""
 
     BINDINGS = [
-        Binding("escape", "go_back", "Back"),
-        Binding("d", "toggle_logs", "Logs"),
-        Binding("enter", "view_feature", "View Feature"),
-        Binding("n", "add_feature", "New Feature"),
+        Binding("escape", "go_back", "← Back"),
         Binding("s", "toggle_agent", "Start/Stop"),
-        Binding("p", "pause_agent", "Pause/Resume"),
+        Binding("p", "pause_agent", "Pause"),
+        Binding("n", "add_feature", "New Feature"),
+        Binding("enter", "view_feature", "View"),
+        Binding("a", "open_chat", "Chat"),
+        Binding("d", "toggle_logs", "Logs"),
+        Binding("r", "refresh", "Refresh"),
     ]
 
     def __init__(self, **kwargs: object) -> None:
@@ -341,3 +343,10 @@ class DashboardScreen(Screen):
             self.post_message(AgentControlBar.AgentAction("graceful_pause"))
         elif controls.agent_status in ("paused", "paused_graceful"):
             self.post_message(AgentControlBar.AgentAction("resume"))
+
+    async def action_open_chat(self) -> None:
+        """Open the assistant chat screen for this project."""
+        from tui.screens.assistant_chat import AssistantChatScreen
+
+        project = self.app.selected_project  # type: ignore[attr-defined]
+        self.app.push_screen(AssistantChatScreen(project))
